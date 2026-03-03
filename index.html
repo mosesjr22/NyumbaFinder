@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NyumbaFinder Kenya — Find Your Perfect Space</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME ===== */
+:root{--bg:#07090f;--surface:#0d1018;--surface2:#141824;--surface3:#1c2232;--text:#eef0f6;--text2:#8892aa;--text3:#5a6478;--accent:#00e5a0;--accent2:#0066ff;--accent3:#ff6b35;--border:#1e2535;--border2:#2a3347;--shadow:rgba(0,229,160,.08);--shadow2:rgba(0,0,0,.5);--green:#00e5a0;--red:#ff4466;--gold:#f5c842;--r:14px;--r2:20px;--r3:28px;}
+[data-theme="light"]{--bg:#f0f4ff;--surface:#fff;--surface2:#e8edf8;--surface3:#dde4f5;--text:#0a0e1a;--text2:#4a5570;--text3:#8892aa;--accent:#00b87a;--accent2:#0055dd;--accent3:#e05520;--border:#d0d8ee;--border2:#b8c4de;--shadow:rgba(0,184,122,.1);--shadow2:rgba(0,0,0,.12);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cabinet Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:var(--surface);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);}
+.logo{font-family:'Clash Display',sans-serif;font-size:1.35rem;font-weight:700;color:var(--accent);letter-spacing:-.5px;cursor:pointer;}
+.logo em{color:var(--text);font-style:normal;}
+.nav-tabs{display:flex;gap:0;background:var(--surface2);border:1px solid var(--border);border-radius:50px;padding:3px;}
+.nav-tab{padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text2);transition:all .2s;font-family:'Cabinet Grotesk',sans-serif;}
+.nav-tab.active{background:var(--accent);color:#0a0e1a;}
+.nav-right{display:flex;gap:.6rem;align-items:center;}
+.theme-btn{background:var(--surface2);border:1px solid var(--border);border-radius:50px;padding:6px 14px;cursor:pointer;font-size:.78rem;font-weight:700;color:var(--text2);font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent);}
+.btn{padding:7px 16px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;border:none;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;}
+.btn-a{background:var(--accent);color:#0a0e1a;}.btn-a:hover{opacity:.88;transform:translateY(-1px);}
+.btn-b{background:var(--surface2);color:var(--text);border:1px solid var(--border);}.btn-b:hover{border-color:var(--accent);color:var(--accent);}
+.user-pill{display:flex;align-items:center;gap:.5rem;background:var(--surface2);border:1px solid var(--border);border-radius:50px;padding:5px 12px;cursor:pointer;font-size:.78rem;font-weight:700;color:var(--text2);position:relative;}
+.user-pill:hover{border-color:var(--accent);}
+.user-avatar{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0a0e1a;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;}
+.user-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);min-width:180px;padding:.5rem;box-shadow:0 20px 60px var(--shadow2);z-index:99999;display:none;}
+.user-menu.open{display:block;}
+.um-item{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:8px;font-size:.83rem;font-weight:600;cursor:pointer;transition:background .15s;color:var(--text);}
+.um-item:hover{background:var(--surface2);}
+.um-sep{height:1px;background:var(--border);margin:.3rem 0;}
+.notif-dot{background:var(--red);color:#fff;border-radius:50%;width:18px;height:18px;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-left:auto;}
+
+/* ===== PAGES ===== */
+.page{display:none;padding-top:62px;min-height:100vh;}
+.page.active{display:block;}
+
+/* ===== HERO ===== */
+.hero{min-height:calc(100vh - 62px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,160,.06) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:50px 50px;opacity:.3;pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.25);border-radius:50px;padding:7px 18px;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:1.8rem;letter-spacing:.06em;}
+.pulse{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,229,160,.4);}50%{box-shadow:0 0 0 7px rgba(0,229,160,0);}}
+h1{font-family:'Clash Display',sans-serif;font-size:clamp(2.6rem,6vw,5rem);font-weight:700;line-height:1.05;letter-spacing:-2px;margin-bottom:1.2rem;}
+h1 .g{background:linear-gradient(135deg,var(--accent),#00aaff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-p{font-size:1.05rem;color:var(--text2);max-width:560px;line-height:1.8;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem;}
+.btn-hero-a{padding:14px 32px;background:var(--accent);color:#0a0e1a;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .25s;}
+.btn-hero-a:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,229,160,.3);}
+.btn-hero-b{padding:14px 32px;background:transparent;color:var(--text);border:2px solid var(--border2);border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .25s;}
+.btn-hero-b:hover{border-color:var(--accent);color:var(--accent);}
+.stats-bar{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;}
+.stat-n{font-family:'Clash Display',sans-serif;font-size:2.2rem;font-weight:700;color:var(--accent);}
+.stat-l{font-size:.73rem;color:var(--text3);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:2px;}
+
+/* ===== SCROLL CARDS ===== */
+.scroll-cards{display:flex;gap:1.2rem;overflow-x:auto;padding:2rem 1.5rem 0;scrollbar-width:none;}
+.scroll-cards::-webkit-scrollbar{display:none;}
+.mini-prop{min-width:210px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.2rem;cursor:pointer;transition:transform .3s,box-shadow .3s;}
+.mini-prop:hover{transform:translateY(-4px);box-shadow:0 12px 40px var(--shadow);}
+.mp-type{font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:.25rem;}
+.mp-name{font-weight:700;font-size:.9rem;margin-bottom:.2rem;}
+.mp-loc{font-size:.75rem;color:var(--text2);}
+.mp-price{margin-top:.6rem;font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--gold);}
+.mp-status{display:inline-block;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:4px;margin-top:.3rem;}
+.mp-v{background:rgba(0,229,160,.12);color:var(--accent);}
+.mp-o{background:rgba(255,68,102,.1);color:var(--red);}
+
+/* ===== HOW IT WORKS ===== */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:1100px;margin:0 auto;padding:3rem 1.5rem;}
+.how-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:border .2s;}
+.how-card:hover{border-color:var(--accent);}
+.how-icon{font-size:2rem;margin-bottom:.7rem;}
+.how-title{font-family:'Clash Display',sans-serif;font-weight:700;margin-bottom:.4rem;}
+.how-desc{font-size:.82rem;color:var(--text2);line-height:1.65;}
+
+/* ===== FIND PAGE ===== */
+.find-wrap{max-width:1100px;margin:0 auto;padding:3rem 1.5rem;}
+.ph h2{font-family:'Clash Display',sans-serif;font-size:1.9rem;font-weight:700;letter-spacing:-1px;}
+.ph p{color:var(--text2);margin-top:.35rem;margin-bottom:1.5rem;}
+.bc-bar{display:flex;align-items:center;gap:.4rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.bc{font-size:.78rem;color:var(--text3);font-weight:600;cursor:pointer;transition:color .2s;}
+.bc:hover{color:var(--accent);}
+.bc.cur{color:var(--text);cursor:default;}
+.bc-sep{color:var(--text3);}
+.s-inp{flex:1;min-width:180px;padding:12px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-size:.88rem;font-family:'Cabinet Grotesk',sans-serif;outline:none;transition:border .2s;}
+.s-inp:focus{border-color:var(--accent);}
+.s-btn{padding:12px 22px;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;}
+.county-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem;}
+.county-card{padding:.9rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.7rem;}
+.county-card:hover{border-color:var(--accent);background:rgba(0,229,160,.04);}
+.cc-num{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text3);min-width:28px;}
+.cc-name{font-size:.83rem;font-weight:700;}
+.cc-tag{font-size:.67rem;color:var(--text3);margin-top:1px;}
+.loc-section{margin-bottom:2rem;}
+.loc-title{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:4px;font-weight:800;letter-spacing:.05em;}
+.b-inst{background:rgba(0,102,255,.12);color:var(--accent2);}
+.b-town{background:rgba(0,229,160,.1);color:var(--accent);}
+.b-area{background:rgba(245,200,66,.1);color:var(--gold);}
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem;}
+.loc-item{padding:.8rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center;}
+.loc-item:hover{border-color:var(--accent);transform:translateX(3px);}
+.li-name{font-size:.85rem;font-weight:700;}
+.li-sub{font-size:.7rem;color:var(--text3);margin-top:1px;}
+.li-count{font-family:'Clash Display',sans-serif;font-size:.9rem;font-weight:700;color:var(--accent);}
+
+/* ===== ROOMS ===== */
+.rooms-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;}
+.filt{padding:6px 14px;border-radius:50px;border:1px solid var(--border);background:transparent;font-size:.75rem;font-weight:700;color:var(--text2);cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;}
+.filt.on{background:var(--accent);color:#0a0e1a;border-color:var(--accent);}
+.price-range{display:flex;align-items:center;gap:.5rem;}
+.price-range input{width:100px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:.78rem;}
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem;}
+.room-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all .3s;cursor:pointer;}
+.room-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px var(--shadow2);border-color:var(--border2);}
+.room-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;overflow:hidden;}
+.room-img img{width:100%;height:100%;object-fit:cover;}
+.rbadges{position:absolute;top:10px;left:10px;display:flex;gap:.4rem;}
+.rb{padding:3px 9px;border-radius:5px;font-size:.63rem;font-weight:800;letter-spacing:.05em;}
+.rb-type{background:var(--accent);color:#0a0e1a;}
+.rb-v{background:rgba(0,255,100,.15);color:#00ff64;border:1px solid rgba(0,255,100,.3);}
+.rb-occ{background:rgba(255,68,102,.12);color:var(--red);border:1px solid rgba(255,68,102,.3);}
+.room-save{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;}
+.room-save:hover{background:var(--accent);}
+.room-body{padding:1.2rem 1.3rem;}
+.room-name{font-family:'Clash Display',sans-serif;font-size:.98rem;font-weight:700;margin-bottom:.25rem;line-height:1.3;}
+.room-loc{font-size:.76rem;color:var(--text2);margin-bottom:.8rem;}
+.room-feats{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.feat{padding:3px 8px;background:var(--surface2);border-radius:5px;font-size:.67rem;color:var(--text2);font-weight:600;}
+.room-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.8rem;border-top:1px solid var(--border);}
+.room-price{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--gold);}
+.room-price span{font-family:'Cabinet Grotesk',sans-serif;font-size:.68rem;color:var(--text3);font-weight:400;}
+.btn-view{padding:7px 14px;background:var(--accent);color:#0a0e1a;border:none;border-radius:7px;font-size:.73rem;font-weight:800;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;}
+.btn-view:hover{opacity:.85;}
+.pager{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:2.5rem;flex-wrap:wrap;}
+.pg-btn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:.8rem;font-weight:700;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;}
+.pg-btn:hover,.pg-btn.cur{background:var(--accent);color:#0a0e1a;border-color:var(--accent);}
+
+/* ===== OWNER PAGE ===== */
+.owner-wrap{max-width:900px;margin:0 auto;padding:3rem 1.5rem;}
+.o-tabs{display:flex;gap:.3rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:2.5rem;flex-wrap:wrap;}
+.o-tab{flex:1;min-width:80px;padding:10px 12px;border-radius:9px;border:none;background:transparent;color:var(--text2);font-size:.8rem;font-weight:700;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;text-align:center;white-space:nowrap;}
+.o-tab.act{background:var(--accent2);color:#fff;}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;}
+.form-card h3{font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.3rem;}
+.form-card p{color:var(--text2);font-size:.85rem;margin-bottom:1.8rem;}
+.fg{margin-bottom:1.1rem;}
+label{display:block;font-size:.73rem;font-weight:800;color:var(--text2);letter-spacing:.05em;margin-bottom:.4rem;text-transform:uppercase;}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:.88rem;font-family:'Cabinet Grotesk',sans-serif;outline:none;transition:border .2s;-webkit-appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);}
+select option{background:var(--surface2);}
+textarea{resize:vertical;min-height:80px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+.submit-btn{width:100%;padding:13px;background:var(--accent);color:#0a0e1a;border:none;border-radius:12px;font-size:.95rem;font-weight:800;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;margin-top:.5rem;}
+.submit-btn:hover{opacity:.88;transform:translateY(-1px);}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.amenity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.4rem;margin-top:.5rem;}
+.am-label{display:flex;align-items:center;gap:.5rem;font-size:.8rem;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer;font-weight:400;}
+.am-label input[type=checkbox]{width:15px;height:15px;padding:0;border-radius:3px;accent-color:var(--accent);}
+.img-zone{border:2px dashed var(--border);border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:border .2s;margin-top:.5rem;}
+.img-zone:hover{border-color:var(--accent);}
+.img-zone input{display:none;}
+.img-previews{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;}
+.img-preview{width:80px;height:60px;border-radius:8px;object-fit:cover;border:1px solid var(--border);}
+
+/* ===== MY LISTINGS ===== */
+.my-listing{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.3rem;margin-bottom:.7rem;transition:border .2s;}
+.my-listing:hover{border-color:var(--border2);}
+.ml-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;flex-wrap:wrap;}
+.ml-title{font-weight:700;font-size:.9rem;margin-bottom:.15rem;}
+.ml-sub{font-size:.75rem;color:var(--text2);}
+.ml-right{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+.ml-price{font-family:'Clash Display',sans-serif;font-size:.95rem;font-weight:700;color:var(--gold);}
+.ml-s{padding:3px 9px;border-radius:5px;font-size:.67rem;font-weight:800;}
+.ml-v{background:rgba(0,229,160,.12);color:var(--accent);}
+.ml-o{background:rgba(255,68,102,.1);color:var(--red);}
+.ml-actions{display:flex;gap:.4rem;margin-top:.7rem;flex-wrap:wrap;}
+.sm-btn{padding:5px 13px;border:1px solid var(--border);border-radius:7px;font-size:.73rem;font-weight:700;cursor:pointer;background:transparent;color:var(--text2);font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;}
+.sm-btn:hover{border-color:var(--accent);color:var(--accent);}
+.sm-btn.danger{border-color:rgba(255,68,102,.3);color:var(--red);}
+.sm-btn.success{border-color:rgba(0,229,160,.3);color:var(--accent);}
+.notif-badge{background:var(--red);color:#fff;border-radius:50%;font-size:.62rem;font-weight:800;padding:1px 5px;margin-left:.3rem;}
+
+/* ===== APPLICATION PAGE ===== */
+.apply-wrap{max-width:720px;margin:0 auto;padding:3rem 1.5rem;}
+.apply-header{text-align:center;margin-bottom:2.5rem;}
+.apply-header h2{font-family:'Clash Display',sans-serif;font-size:2rem;font-weight:700;letter-spacing:-1px;margin-bottom:.4rem;}
+.apply-header p{color:var(--text2);}
+.listing-preview{background:var(--surface);border:1px solid var(--accent);border-radius:var(--r2);padding:1.3rem 1.5rem;margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+.lp-left h4{font-family:'Clash Display',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.2rem;}
+.lp-left p{font-size:.8rem;color:var(--text2);}
+.lp-price{font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:700;color:var(--gold);white-space:nowrap;}
+
+/* ===== SAVED / APPLICATIONS PANELS ===== */
+.saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1.5rem;}
+.saved-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;transition:border .2s;cursor:pointer;}
+.saved-card:hover{border-color:var(--accent);}
+.app-row{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.6rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.app-status{padding:3px 10px;border-radius:5px;font-size:.68rem;font-weight:800;}
+.app-pending{background:rgba(245,200,66,.12);color:var(--gold);}
+.app-approved{background:rgba(0,229,160,.12);color:var(--accent);}
+.app-rejected{background:rgba(255,68,102,.1);color:var(--red);}
+.app-withdrawn{background:var(--surface3);color:var(--text3);}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem;}
+.overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:2.2rem;max-width:540px;width:100%;position:relative;animation:pop .25s ease both;max-height:92vh;overflow-y:auto;}
+@keyframes pop{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-x{position:absolute;top:1rem;right:1rem;background:var(--surface2);border:1px solid var(--border);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;color:var(--text2);}
+.modal-x:hover{color:var(--text);}
+.modal h3{font-family:'Clash Display',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:.3rem;}
+.price-box{background:rgba(0,229,160,.06);border:1px solid rgba(0,229,160,.2);border-radius:14px;padding:1.4rem;text-align:center;margin:1rem 0;}
+.price-big{font-family:'Clash Display',sans-serif;font-size:2.1rem;font-weight:700;color:var(--gold);}
+.price-sub{font-size:.78rem;color:var(--text2);margin-top:.3rem;}
+.detail-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.dchip{padding:5px 12px;background:var(--surface2);border-radius:7px;font-size:.78rem;font-weight:600;}
+.contact-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.1rem;margin-top:.8rem;}
+.contact-box h4{font-size:.75rem;font-weight:800;letter-spacing:.08em;color:var(--text3);text-transform:uppercase;margin-bottom:.7rem;}
+.c-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;font-size:.86rem;}
+.c-row a{color:var(--accent);font-weight:700;text-decoration:none;}
+.wa-link{color:#25d366 !important;}
+.modal-actions{display:flex;gap:.6rem;margin-top:1.1rem;flex-wrap:wrap;}
+.modal-actions button{flex:1;min-width:100px;padding:11px;border:none;border-radius:10px;font-size:.83rem;font-weight:800;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:all .2s;}
+.ma-call{background:var(--accent);color:#0a0e1a;}
+.ma-wa{background:#25d366;color:#fff;}
+.ma-save{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.ma-apply{background:var(--accent2);color:#fff;}
+.ma-save:hover{border-color:var(--gold);color:var(--gold);}
+.modal-imgs{display:flex;gap:.5rem;overflow-x:auto;margin:1rem 0;scrollbar-width:none;}
+.modal-img{height:160px;min-width:220px;border-radius:12px;object-fit:cover;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:3rem;}
+
+/* ===== LOADING ===== */
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem;gap:1rem;color:var(--text2);}
+.full-spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;}
+.empty{text-align:center;padding:4rem 2rem;color:var(--text2);}
+.empty-icon{font-size:3.2rem;margin-bottom:1rem;}
+.empty h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.4rem;}
+
+/* ===== TOAST & ALERTS ===== */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:99999;background:var(--surface);border:1px solid var(--accent);color:var(--text);padding:.9rem 1.4rem;border-radius:14px;font-weight:700;font-size:.85rem;box-shadow:0 8px 40px var(--shadow);transform:translateY(120px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);max-width:320px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.err{border-color:var(--red);}
+.alert{padding:.9rem 1.2rem;border-radius:10px;font-size:.85rem;margin-bottom:1rem;font-weight:600;}
+.alert-err{background:rgba(255,68,102,.1);border:1px solid rgba(255,68,102,.3);color:var(--red);}
+.alert-ok{background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.3);color:var(--accent);}
+
+/* ===== STAT CARDS ===== */
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-bottom:2rem;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;}
+.stat-card-n{font-family:'Clash Display',sans-serif;font-size:1.6rem;font-weight:700;}
+.stat-card-l{font-size:.72rem;color:var(--text3);font-weight:700;text-transform:uppercase;}
+
+/* ===== MOBILE NAV ===== */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;background:var(--surface);border-top:1px solid var(--border);padding:.5rem;gap:.2rem;}
+.mn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:.18rem;cursor:pointer;padding:.4rem;border-radius:8px;border:none;background:transparent;font-family:'Cabinet Grotesk',sans-serif;color:var(--text3);transition:color .2s;}
+.mn-item.act{color:var(--accent);}
+.mn-icon{font-size:1.15rem;}
+.mn-lbl{font-size:.55rem;font-weight:800;letter-spacing:.04em;}
+
+@media(max-width:768px){
+  nav{padding:0 1rem;}.nav-tabs{display:none;}.mob-nav{display:flex;}
+  .find-wrap,.owner-wrap,.apply-wrap{padding:2rem 1rem;padding-bottom:80px;}
+  .rooms-grid{grid-template-columns:1fr;}.form-row,.form-row3{grid-template-columns:1fr;}
+  h1{font-size:2.2rem;letter-spacing:-1px;}.stats-bar{gap:1.5rem;}
+  body{padding-bottom:60px;}.hero-btns{gap:.6rem;}
+  .btn-hero-a,.btn-hero-b{padding:12px 22px;font-size:.9rem;}
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo" onclick="showPage('home');setTab(0)">Nyumba<em>Finder</em></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home');setTab(0)">🏠 Home</button>
+    <button class="nav-tab" onclick="showPage('find');setTab(1)">🔍 Find House</button>
+    <button class="nav-tab" onclick="gotoOwner()">🏢 Owner Portal</button>
+    <button class="nav-tab" onclick="showPage('apply-page');setTab(3)" id="applyNavBtn" style="display:none">📝 My Applications</button>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+    <div id="navAuthArea"></div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mob-nav">
+  <button class="mn-item act" onclick="showPage('home');setMob(0)"><span class="mn-icon">🏠</span><span class="mn-lbl">HOME</span></button>
+  <button class="mn-item" onclick="showPage('find');setMob(1)"><span class="mn-icon">🔍</span><span class="mn-lbl">FIND</span></button>
+  <button class="mn-item" onclick="gotoOwner();setMob(2)"><span class="mn-icon">🏢</span><span class="mn-lbl">OWNER</span></button>
+  <button class="mn-item" onclick="showPage('apply-page');setMob(3)"><span class="mn-icon">📝</span><span class="mn-lbl">APPLY</span></button>
+  <button class="mn-item" onclick="toggleUserMenu();setMob(4)" id="mobLoginBtn"><span class="mn-icon">👤</span><span class="mn-lbl">ACCOUNT</span></button>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-glow"></div><div class="hero-grid"></div>
+    <div class="hero-badge"><span class="pulse"></span> Kenya's #1 Rental Platform — All 47 Counties</div>
+    <h1>Find Your <span class="g">Perfect Room</span><br>Anywhere in Kenya</h1>
+    <p class="hero-p">No more knocking door-to-door. Browse vacant rooms across all 47 counties, 800+ towns, 200+ universities — filter, apply & move in.</p>
+    <div class="hero-btns">
+      <button class="btn-hero-a" onclick="showPage('find');setTab(1)">🔍 Find a House Now</button>
+      <button class="btn-hero-b" onclick="gotoOwner()">🏢 List Your Property</button>
+    </div>
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-n" id="sCounts">47</div><div class="stat-l">Counties</div></div>
+      <div class="stat"><div class="stat-n" id="sListings">—</div><div class="stat-l">Listings</div></div>
+      <div class="stat"><div class="stat-n" id="sVacant">—</div><div class="stat-l">Vacant Now</div></div>
+      <div class="stat"><div class="stat-n" id="sInst">200+</div><div class="stat-l">Institutions</div></div>
+    </div>
+  </div>
+  <div style="background:var(--surface);padding:2.5rem 0 3rem;">
+    <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
+      <div style="font-size:.73rem;font-weight:800;letter-spacing:.1em;color:var(--text3);text-transform:uppercase;margin-bottom:1rem;">🔥 Recent Listings</div>
+      <div class="scroll-cards" id="recentCards"><div class="loader-wrap"><div class="full-spinner"></div></div></div>
+    </div>
+  </div>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-icon">📍</div><div class="how-title">Pick Your County</div><div class="how-desc">Choose from all 47 counties. Drill down to towns, institutions, or specific areas.</div></div>
+    <div class="how-card"><div class="how-icon">🏘</div><div class="how-title">Browse Vacancies</div><div class="how-desc">See rooms with photos, price, amenities, water, electricity and exact location.</div></div>
+    <div class="how-card"><div class="how-icon">📝</div><div class="how-title">Apply Online</div><div class="how-desc">Submit your application directly through the platform. Track status in real-time.</div></div>
+    <div class="how-card"><div class="how-icon">🔑</div><div class="how-title">Move In!</div><div class="how-desc">Owner approves your application, you agree on terms, pay deposit, collect your keys.</div></div>
+  </div>
+</div>
+
+<!-- ===== FIND PAGE ===== -->
+<div class="page" id="page-find">
+  <div class="find-wrap">
+    <div class="ph"><h2>🔍 Find Your Space</h2><p>Browse all 47 counties — pick a county, town or institution, filter by type and price.</p></div>
+    <div id="findContent"><div class="loader-wrap"><div class="full-spinner"></div><span>Loading counties...</span></div></div>
+  </div>
+</div>
+
+<!-- ===== OWNER PAGE ===== -->
+<div class="page" id="page-owner">
+  <div class="owner-wrap">
+    <div class="ph"><h2>🏢 Owner Portal</h2><p>Post listings, manage your properties, review contact requests and applications.</p></div>
+    <div class="o-tabs" id="ownerTabs">
+      <button class="o-tab act" onclick="oTab(this,'add')">➕ Add Listing</button>
+      <button class="o-tab" onclick="oTab(this,'my')">📋 My Listings</button>
+      <button class="o-tab" onclick="oTab(this,'contacts')">📞 Contacts</button>
+      <button class="o-tab" onclick="oTab(this,'applications')">📨 Applications</button>
+      <button class="o-tab" onclick="oTab(this,'profile')">👤 Profile</button>
+    </div>
+    <div id="ownerContent"></div>
+  </div>
+</div>
+
+<!-- ===== APPLICATION PAGE ===== -->
+<div class="page" id="page-apply-page">
+  <div class="apply-wrap">
+    <div class="apply-header">
+      <h2>📝 My Applications</h2>
+      <p>Track all your room applications here</p>
+    </div>
+    <div id="applyContent"><div class="loader-wrap"><div class="full-spinner"></div></div></div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<!-- Login -->
+<div class="overlay" id="loginMdl">
+  <div class="modal">
+    <div class="modal-x" onclick="closeModal('loginMdl')">✕</div>
+    <h3>🔐 Login to NyumbaFinder</h3>
+    <p style="color:var(--text2);font-size:.85rem;margin:.3rem 0 1.4rem;">Welcome back! Access your listings and applications.</p>
+    <div id="loginAlert"></div>
+    <div class="fg"><label>Email Address</label><input type="email" id="li-email" placeholder="you@email.com"></div>
+    <div class="fg"><label>Password</label><input type="password" id="li-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="submit-btn" id="loginBtn" onclick="doLogin()">🔐 Login to My Account</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.82rem;color:var(--text2);">No account? <a href="#" onclick="closeModal('loginMdl');openModal('regMdl')" style="color:var(--accent);font-weight:700;">Sign up free →</a></p>
+  </div>
+</div>
+
+<!-- Register -->
+<div class="overlay" id="regMdl">
+  <div class="modal">
+    <div class="modal-x" onclick="closeModal('regMdl')">✕</div>
+    <h3>🏠 Create Your Account</h3>
+    <p style="color:var(--text2);font-size:.85rem;margin:.3rem 0 1.4rem;">Join thousands of Kenyans finding homes on NyumbaFinder.</p>
+    <div id="regAlert"></div>
+    <div class="form-row">
+      <div class="fg"><label>First Name</label><input type="text" id="r-fn" placeholder="John"></div>
+      <div class="fg"><label>Last Name</label><input type="text" id="r-ln" placeholder="Kamau"></div>
+    </div>
+    <div class="fg"><label>Email Address</label><input type="email" id="r-email" placeholder="you@email.com"></div>
+    <div class="fg"><label>Phone / WhatsApp</label><input type="tel" id="r-phone" placeholder="0712 345 678"></div>
+    <div class="fg"><label>Password (min 6 chars)</label><input type="password" id="r-pass" placeholder="Create a strong password"></div>
+    <div class="fg"><label>I am a</label>
+      <select id="r-role">
+        <option value="seeker">🔍 House Seeker / Tenant</option>
+        <option value="owner">🏢 Property Owner / Landlord</option>
+      </select>
+    </div>
+    <button class="submit-btn" id="regBtn" onclick="doRegister()">🎉 Create Free Account</button>
+  </div>
+</div>
+
+<!-- Room Detail Modal -->
+<div class="overlay" id="roomMdl">
+  <div class="modal" id="roomMdlBody"></div>
+</div>
+
+<!-- Contact Modal -->
+<div class="overlay" id="contactMdl">
+  <div class="modal">
+    <div class="modal-x" onclick="closeModal('contactMdl')">✕</div>
+    <h3>📞 Contact Owner</h3>
+    <p style="color:var(--text2);font-size:.85rem;margin:.3rem 0 1.4rem;">Send your contact info. The owner will reach out to you.</p>
+    <div id="contactAlert"></div>
+    <input type="hidden" id="contact-lid">
+    <div class="fg"><label>Your Full Name</label><input type="text" id="c-name" placeholder="John Kamau"></div>
+    <div class="fg"><label>Your Phone / WhatsApp</label><input type="tel" id="c-phone" placeholder="0712 345 678"></div>
+    <div class="fg"><label>Email (optional)</label><input type="email" id="c-email" placeholder="you@email.com"></div>
+    <div class="fg"><label>Message</label><textarea id="c-msg" placeholder="Hi, I am interested in this room. Is it still available?"></textarea></div>
+    <button class="submit-btn" id="contactBtn" onclick="doContact()">📨 Send Message</button>
+  </div>
+</div>
+
+<!-- Apply Modal -->
+<div class="overlay" id="applyMdl">
+  <div class="modal">
+    <div class="modal-x" onclick="closeModal('applyMdl')">✕</div>
+    <h3>📝 Apply for This Room</h3>
+    <p style="color:var(--text2);font-size:.85rem;margin:.3rem 0 1.4rem;">Submit your application. The owner will review and get back to you.</p>
+    <div id="applyAlert"></div>
+    <input type="hidden" id="apply-lid">
+    <div id="applyListingPreview" style="margin-bottom:1.2rem;"></div>
+    <div class="form-row">
+      <div class="fg"><label>Your Full Name</label><input type="text" id="ap-name" placeholder="John Kamau"></div>
+      <div class="fg"><label>Phone / WhatsApp</label><input type="tel" id="ap-phone" placeholder="0712 345 678"></div>
+    </div>
+    <div class="fg"><label>Email Address</label><input type="email" id="ap-email" placeholder="you@email.com"></div>
+    <div class="form-row">
+      <div class="fg"><label>Preferred Move-in Date</label><input type="date" id="ap-movein"></div>
+      <div class="fg"><label>No. of Occupants</label><input type="number" id="ap-occ" value="1" min="1" max="10"></div>
+    </div>
+    <div class="fg"><label>Message to Owner</label><textarea id="ap-msg" placeholder="Tell the owner about yourself — occupation, why you're moving, etc."></textarea></div>
+    <button class="submit-btn" id="applyBtn" onclick="doApply()">📤 Submit Application</button>
+    <p style="text-align:center;margin-top:.8rem;font-size:.78rem;color:var(--text3);">By applying you agree to share your contact info with the property owner.</p>
+  </div>
+</div>
+
+<!-- Update Price Modal -->
+<div class="overlay" id="priceMdl">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-x" onclick="closeModal('priceMdl')">✕</div>
+    <h3>✏️ Update Rent Price</h3>
+    <input type="hidden" id="ep-lid">
+    <div class="fg"><label>New Monthly Rent (KSh)</label><input type="number" id="ep-price" placeholder="e.g. 9500" min="500"></div>
+    <button class="submit-btn" onclick="doUpdatePrice()">✅ Update Price</button>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ============================================================
+// CONFIG — update this to match your server
+// ============================================================
+const API = 'http://localhost/NYUMBAFINDERKENYA/nyumbafinder';
+// Examples:
+//   const API = 'https://yourdomain.co.ke/nyumbafinder';
+
+// ============================================================
+// STATE
+// ============================================================
+const S = {
+  page:'home', user:null, token:null,
+  findStep:'counties', county:null, location:null,
+  ownerTab:'add', counties:[], amenities:[],
+  currentRooms:[], roomFilter:'all', roomPage:1, roomTotal:0,
+  ownerListings:[], priceMin:'', priceMax:'',
+};
+
+// ============================================================
+// API
+// ============================================================
+async function api(path, opts={}) {
+  const headers = {'Content-Type':'application/json',...(opts.headers||{})};
+  if(S.token) headers['Authorization']='Bearer '+S.token;
+  try {
+    const res = await fetch(API+path,{...opts,headers});
+    return await res.json();
+  } catch(e) {
+    return {success:false,message:'Network error — is the backend running at '+API+'?'};
+  }
+}
+async function apiPost(path,body){return api(path,{method:'POST',body:JSON.stringify(body)});}
+
+// ============================================================
+// SESSION / AUTH
+// ============================================================
+function loadSession() {
+  S.token = localStorage.getItem('nf_token');
+  const u  = localStorage.getItem('nf_user');
+  if(S.token && u) { S.user = JSON.parse(u); }
+  renderNavAuth();
+}
+
+function renderNavAuth() {
+  const el = document.getElementById('navAuthArea');
+  const applyBtn = document.getElementById('applyNavBtn');
+  if(S.user) {
+    const ini = (S.user.first_name[0]+S.user.last_name[0]).toUpperCase();
+    const notif = '';
+    el.innerHTML = `
+      <div class="user-pill" onclick="toggleUserMenu()">
+        <div class="user-avatar">${ini}</div>
+        <span>${S.user.first_name}</span>
+        <span style="color:var(--text3)">▾</span>
+        <div class="user-menu" id="userMenu">
+          <div class="um-item" onclick="showPage('owner');setTab(2);oTab(document.querySelectorAll('.o-tab')[0],'add')">➕ Add Listing</div>
+          <div class="um-item" onclick="showPage('owner');setTab(2);oTab(document.querySelectorAll('.o-tab')[1],'my')">📋 My Listings</div>
+          <div class="um-item" onclick="showPage('apply-page');setTab(3)">📝 My Applications</div>
+          <div class="um-item" onclick="showPage('owner');setTab(2);oTab(document.querySelectorAll('.o-tab')[4],'profile')">👤 Profile</div>
+          <div class="um-sep"></div>
+          <div class="um-item" onclick="doLogout()" style="color:var(--red)">🚪 Logout</div>
+        </div>
+      </div>`;
+    if(applyBtn) applyBtn.style.display='';
+    document.getElementById('mobLoginBtn').querySelector('.mn-icon').textContent='👤';
+  } else {
+    el.innerHTML = `
+      <button class="btn btn-b" onclick="openModal('loginMdl')">Login</button>
+      <button class="btn btn-a" onclick="openModal('regMdl')">Sign Up</button>`;
+    if(applyBtn) applyBtn.style.display='none';
+  }
+}
+
+function toggleUserMenu() {
+  const m = document.getElementById('userMenu');
+  if(m) m.classList.toggle('open');
+}
+document.addEventListener('click',e=>{
+  const m=document.getElementById('userMenu');
+  if(m&&m.classList.contains('open')&&!m.closest('.user-pill').contains(e.target)) m.classList.remove('open');
+});
+
+async function doLogin() {    
+  const email=v('li-email'), pass=v('li-pass');
+  if(!email||!pass){showAlert('loginAlert','Please fill all fields.','err');return;}
+  btnLoad('loginBtn',true);
+  const r=await apiPost('/auth/auth.php?action=login',{email,password:pass});
+  btnLoad('loginBtn',false);
+  if(!r.success){showAlert('loginAlert',r.message,'err');return;}
+  S.token=r.data.token; S.user=r.data.user;
+  localStorage.setItem('nf_token',S.token);
+  localStorage.setItem('nf_user',JSON.stringify(S.user));
+  closeModal('loginMdl'); renderNavAuth();
+  toast('✅ Welcome back, '+S.user.first_name+'!');
+  if(S.user.role==='owner'||S.user.role==='admin'){showPage('owner');setTab(2);}
+}
+
+async function doRegister() {
+  const fn=v('r-fn'),ln=v('r-ln'),email=v('r-email'),phone=v('r-phone'),pass=v('r-pass'),role=v('r-role');
+  if(!fn||!ln||!email||!phone||!pass){showAlert('regAlert','Please fill all fields.','err');return;}
+  btnLoad('regBtn',true);
+  const r=await apiPost('/auth/auth.php?action=register',{first_name:fn,last_name:ln,email,phone,password:pass,role});
+  btnLoad('regBtn',false);
+  if(!r.success){showAlert('regAlert',r.message,'err');return;}
+  S.token=r.data.token; S.user=r.data.user;
+  localStorage.setItem('nf_token',S.token);
+  localStorage.setItem('nf_user',JSON.stringify(S.user));
+  closeModal('regMdl'); renderNavAuth();
+  toast('🎉 Welcome to NyumbaFinder, '+S.user.first_name+'!');
+  if(role==='owner'){showPage('owner');setTab(2);}
+}
+
+function doLogout() {
+  if(S.token) apiPost('/auth/auth.php?action=logout',{});
+  S.token=null; S.user=null;
+  localStorage.removeItem('nf_token'); localStorage.removeItem('nf_user');
+  renderNavAuth(); showPage('home'); setTab(0);
+  toast('👋 Logged out.');
+}
+
+// ============================================================
+// HOME
+// ============================================================
+async function loadHome() {
+  const r = await api('/api/locations.php?action=counties');
+  if(r.success) {
+    S.counties=r.data;
+    const listings=r.data.reduce((a,c)=>a+parseInt(c.listing_count||0),0);
+    const vacant  =r.data.reduce((a,c)=>a+parseInt(c.vacant_count||0),0);
+    const inst    =r.data.reduce((a,c)=>a+parseInt(c.institution_count||0),0);
+    document.getElementById('sListings').textContent=listings>0?listings.toLocaleString():'0';
+    document.getElementById('sVacant').textContent=vacant>0?vacant.toLocaleString():'0';
+    if(inst>0) document.getElementById('sInst').textContent=inst;
+  }
+  // Recent cards
+  const lr=await api('/api/listings.php?action=browse&sort=newest&page=1');
+  const rc=document.getElementById('recentCards');
+  if(lr.success&&lr.data.listings.length>0) {
+    rc.innerHTML=lr.data.listings.slice(0,8).map(l=>`
+      <div class="mini-prop" onclick="openRoomDetail(${l.id})">
+        <div class="mp-type">${l.room_type_label}</div>
+        <div class="mp-name">${l.title}</div>
+        <div class="mp-loc">📍 ${l.county_name}</div>
+        <div class="mp-price">KSh ${Number(l.rent_price).toLocaleString()}<span style="font-size:.7rem;color:var(--text3);font-weight:400;">/mo</span></div>
+        <span class="mp-status ${l.status==='vacant'?'mp-v':'mp-o'}">● ${l.status==='vacant'?'VACANT':'OCCUPIED'}</span>
+      </div>`).join('');
+  } else {
+    rc.innerHTML=`<div style="padding:2rem;color:var(--text3);font-size:.85rem;">No listings yet. Be the first to post!</div>`;
+  }
+}
+
+// ============================================================
+// FIND PAGE
+// ============================================================
+async function renderFind() {
+  if(S.findStep==='counties')   await renderCounties();
+  else if(S.findStep==='locations') await renderLocations();
+  else if(S.findStep==='rooms')     await renderRooms();
+}
+
+async function renderCounties() {
+  const fc=document.getElementById('findContent');
+  fc.innerHTML=`<div class="loader-wrap"><div class="full-spinner"></div></div>`;
+  if(!S.counties.length){
+    const r=await api('/api/locations.php?action=counties');
+    if(!r.success){fc.innerHTML=errMsg(r.message);return;}
+    S.counties=r.data;
+  }
+  fc.innerHTML=`
+    <div style="display:flex;gap:.7rem;margin-bottom:1.8rem;flex-wrap:wrap;">
+      <input class="s-inp" id="cntySearch" oninput="filterCountyCards()" placeholder="🔍 Search county or town...">
+    </div>
+    <div class="county-grid" id="cntyGrid">
+      ${S.counties.map((c,i)=>`
+        <div class="county-card" onclick="selectCounty(${c.id},'${esc(c.name)}','${esc(c.emoji||'📍')}')">
+          <div class="cc-num">${String(i+1).padStart(2,'0')}</div>
+          <div>
+            <div class="cc-name">${c.emoji||'📍'} ${c.name}</div>
+            <div class="cc-tag">${c.town_count||0} towns · ${c.institution_count||0} inst · <span style="color:var(--accent)">${c.vacant_count||0} vacant</span></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function filterCountyCards() {
+  const q=document.getElementById('cntySearch').value.toLowerCase();
+  document.querySelectorAll('#cntyGrid .county-card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none';});
+}
+
+async function selectCounty(id,name,emoji) {
+  S.county={id,name,emoji}; S.findStep='locations';
+  await renderFind();
+}
+
+async function renderLocations() {
+  const fc=document.getElementById('findContent');
+  fc.innerHTML=`<div class="loader-wrap"><div class="full-spinner"></div><span>Loading ${S.county.name}...</span></div>`;
+  const r=await api('/api/locations.php?action=county&id='+S.county.id);
+  if(!r.success){fc.innerHTML=errMsg(r.message);return;}
+  const d=r.data;
+  let html=`
+    <div class="bc-bar">
+      <span class="bc" onclick="backToCounties()">📍 All Counties</span>
+      <span class="bc-sep">›</span>
+      <span class="bc cur">${d.emoji||'📍'} ${d.name}</span>
+    </div>
+    <div class="ph" style="margin-bottom:1.5rem;">
+      <h2>${d.emoji||'📍'} ${d.name} County</h2>
+      <p>Select a town, institution or residential area to see available rooms.</p>
+    </div>`;
+  if(d.institutions&&d.institutions.length) {
+    html+=`<div class="loc-section">
+      <div class="loc-title">🎓 Universities & Colleges <span class="badge b-inst">INSTITUTIONS</span></div>
+      <div class="loc-grid">
+        ${d.institutions.map(i=>`
+          <div class="loc-item" onclick="selectLocation('institution',${i.id},'${esc(i.name)}','${esc(i.short_name||i.name)}')">
+            <div><div class="li-name">🎓 ${i.short_name||i.name}</div><div class="li-sub">${i.name}</div></div>
+            <div class="li-count">${i.vacant_count||0}✓</div>
+          </div>`).join('')}
+      </div></div>`;
+    const allAreas=d.institutions.flatMap(i=>(i.areas||[]).map(a=>({...a,inst_short:i.short_name,inst_id:i.id})));
+    if(allAreas.length) {
+      html+=`<div class="loc-section">
+        <div class="loc-title">🏘 Areas Near Campus <span class="badge b-area">NEAR CAMPUS</span></div>
+        <div class="loc-grid">
+          ${allAreas.map(a=>`
+            <div class="loc-item" onclick="selectLocation('area',${a.id},'${esc(a.name)}','${esc(a.name)} (Near ${esc(a.inst_short)})')">
+              <div><div class="li-name">📍 ${a.name}</div><div class="li-sub">Near ${a.inst_short}</div></div>
+              <div class="li-count">${a.vacant_count||0}✓</div>
+            </div>`).join('')}
+        </div></div>`;
+    }
+  }
+  if(d.towns&&d.towns.length) {
+    html+=`<div class="loc-section">
+      <div class="loc-title">🌆 Towns & Urban Areas <span class="badge b-town">TOWNS</span></div>
+      <div class="loc-grid">
+        ${d.towns.map(t=>`
+          <div class="loc-item" onclick="selectLocation('town',${t.id},'${esc(t.name)}','${esc(t.name)}')">
+            <div><div class="li-name">🌆 ${t.name}</div><div class="li-sub">${d.name} County</div></div>
+            <div class="li-count">${t.vacant_count||0}✓</div>
+          </div>`).join('')}
+      </div></div>`;
+  }
+  fc.innerHTML=html;
+}
+
+async function selectLocation(type,id,name,label) {
+  S.location={type,id,name,label}; S.findStep='rooms'; S.roomPage=1; S.roomFilter='all'; S.priceMin=''; S.priceMax='';
+  await renderFind();
+}
+
+async function renderRooms() {
+  const fc=document.getElementById('findContent');
+  fc.innerHTML=`<div class="loader-wrap"><div class="full-spinner"></div><span>Loading rooms...</span></div>`;
+  const loc=S.location;
+  let qp=`page=${S.roomPage}&sort=newest`;
+  if(S.roomFilter!=='all'&&S.roomFilter!=='vacant') qp+=`&room_type=${S.roomFilter}`;
+  if(S.roomFilter==='vacant') qp+=`&status=vacant`;
+  if(S.priceMin) qp+=`&min_price=${S.priceMin}`;
+  if(S.priceMax) qp+=`&max_price=${S.priceMax}`;
+  if(loc.type==='institution') qp+=`&institution_id=${loc.id}`;
+  else if(loc.type==='area')   qp+=`&area_id=${loc.id}`;
+  else if(loc.type==='town')   qp+=`&town_id=${loc.id}`;
+  else qp+=`&county_id=${S.county.id}`;
+  const r=await api('/api/listings.php?action=browse&'+qp);
+  if(!r.success){fc.innerHTML=errMsg(r.message);return;}
+  const {listings,pagination}=r.data;
+  S.currentRooms=listings; S.roomTotal=pagination.total;
+  const vacant=listings.filter(x=>x.status==='vacant').length;
+  let html=`
+    <div class="bc-bar">
+      <span class="bc" onclick="backToCounties()">📍 Counties</span>
+      <span class="bc-sep">›</span>
+      <span class="bc" onclick="backToLocations()">${S.county.emoji||'📍'} ${S.county.name}</span>
+      <span class="bc-sep">›</span>
+      <span class="bc cur">📍 ${loc.label}</span>
+    </div>
+    <div class="rooms-header">
+      <div>
+        <div style="font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:700;">📍 ${loc.label}</div>
+        <div style="color:var(--text2);font-size:.82rem;margin-top:.2rem;">
+          <span style="color:var(--accent);font-weight:700;">${pagination.total}</span> listing${pagination.total!==1?'s':''} found
+          ${vacant>0?`· <span style="color:var(--green);font-weight:700;">${vacant} vacant on page</span>`:''}
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center;">
+      <div class="filter-bar">
+        <button class="filt ${S.roomFilter==='all'?'on':''}" onclick="setRoomFilter('all')">All</button>
+        <button class="filt ${S.roomFilter==='vacant'?'on':''}" onclick="setRoomFilter('vacant')">Vacant Only</button>
+        <button class="filt ${S.roomFilter==='single_room'?'on':''}" onclick="setRoomFilter('single_room')">Single</button>
+        <button class="filt ${S.roomFilter==='bedsitter'?'on':''}" onclick="setRoomFilter('bedsitter')">Bedsitter</button>
+        <button class="filt ${S.roomFilter==='self_contained'?'on':''}" onclick="setRoomFilter('self_contained')">Self-Cont</button>
+        <button class="filt ${S.roomFilter==='1_bedroom'?'on':''}" onclick="setRoomFilter('1_bedroom')">1 Bed</button>
+        <button class="filt ${S.roomFilter==='2_bedroom'?'on':''}" onclick="setRoomFilter('2_bedroom')">2 Bed</button>
+        <button class="filt ${S.roomFilter==='studio'?'on':''}" onclick="setRoomFilter('studio')">Studio</button>
+      </div>
+      <div class="price-range">
+        <input type="number" id="priceMin" placeholder="Min KSh" value="${S.priceMin}" style="width:90px;">
+        <span style="color:var(--text3)">—</span>
+        <input type="number" id="priceMax" placeholder="Max KSh" value="${S.priceMax}" style="width:90px;">
+        <button class="filt" onclick="applyPriceFilter()">Apply</button>
+      </div>
+    </div>`;
+  if(!listings.length) {
+    html+=`<div class="empty"><div class="empty-icon">🏗</div><h3>No listings found here yet</h3><p>Be the first to post a property in ${loc.label}!</p><button class="submit-btn" style="max-width:200px;margin-top:1rem;" onclick="gotoOwner()">➕ Add Listing</button></div>`;
+  } else {
+    html+=`<div class="rooms-grid">${listings.map((l,i)=>roomCard(l,i)).join('')}</div>`;
+    if(pagination.last_page>1) {
+      html+=`<div class="pager">`;
+      if(pagination.current_page>1) html+=`<button class="pg-btn" onclick="changePage(${pagination.current_page-1})">← Prev</button>`;
+      for(let p=1;p<=pagination.last_page;p++) {
+        if(p===1||p===pagination.last_page||Math.abs(p-pagination.current_page)<=1) html+=`<button class="pg-btn ${p===pagination.current_page?'cur':''}" onclick="changePage(${p})">${p}</button>`;
+        else if(Math.abs(p-pagination.current_page)===2) html+=`<span style="color:var(--text3);padding:0 4px;">…</span>`;
+      }
+      if(pagination.current_page<pagination.last_page) html+=`<button class="pg-btn" onclick="changePage(${pagination.current_page+1})">Next →</button>`;
+      html+=`</div>`;
+    }
+  }
+  fc.innerHTML=html;
+}
+
+function applyPriceFilter() {
+  S.priceMin=document.getElementById('priceMin')?.value||'';
+  S.priceMax=document.getElementById('priceMax')?.value||'';
+  S.roomPage=1; renderFind();
+}
+
+function roomCard(l,i) {
+  const imgs=l.images||[];
+  const imgEl=imgs.length?`<img src="${API}/uploads/rooms/${imgs[0]}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentNode.innerHTML='<span style=font-size:3.5rem>${roomEmoji(l.room_type)}</span>'">`:`<span style="font-size:3.5rem">${roomEmoji(l.room_type)}</span>`;
+  return `<div class="room-card" style="animation:slideUp .4s ${i*.06}s ease both" onclick="openRoomDetail(${l.id})">
+    <div class="room-img" style="background:${roomBg(l.room_type)}">${imgEl}
+      <div class="rbadges"><span class="rb rb-type">${l.room_type_label}</span><span class="rb ${l.status==='vacant'?'rb-v':'rb-occ'}">● ${l.status==='vacant'?'VACANT':'OCCUPIED'}</span></div>
+      <button class="room-save" onclick="event.stopPropagation();toggleSave(${l.id},this)" title="Save listing">🤍</button>
+    </div>
+    <div class="room-body">
+      <div class="room-name">${l.title}</div>
+      <div class="room-loc">📍 ${[l.area_name,l.town_name,l.county_name].filter(Boolean).join(', ')}</div>
+      <div class="room-feats">${(l.amenities||[]).slice(0,4).map(a=>`<span class="feat">${a}</span>`).join('')}</div>
+      <div class="room-footer">
+        <div class="room-price">KSh ${Number(l.rent_price).toLocaleString()}<span>/mo</span></div>
+        <button class="btn-view" onclick="event.stopPropagation();openRoomDetail(${l.id})">Details →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function openRoomDetail(id) {
+  const mb=document.getElementById('roomMdlBody');
+  mb.innerHTML=`<div class="loader-wrap" style="padding:3rem"><div class="full-spinner"></div></div>`;
+  openModal('roomMdl');
+  const r=await api('/api/listings.php?action=single&id='+id);
+  if(!r.success){mb.innerHTML=`<div class="modal-x" onclick="closeModal('roomMdl')">✕</div><div class="empty">${r.message}</div>`;return;}
+  const l=r.data;
+  const imgs=l.images||[];
+  const imgsHtml=imgs.length?imgs.map(f=>`<div class="modal-img"><img src="${API}/uploads/rooms/${f}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" onerror="this.parentNode.innerHTML='${roomEmoji(l.room_type)}'"></div>`).join(''):`<div class="modal-img">${roomEmoji(l.room_type)}</div>`;
+  const phone=l.owner_phone||'';
+  const wa=phone.replace(/\s/g,'').replace(/^0/,'254');
+  mb.innerHTML=`
+    <div class="modal-x" onclick="closeModal('roomMdl')">✕</div>
+    <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;">
+      <span style="font-size:2.5rem">${roomEmoji(l.room_type)}</span>
+      <div>
+        <div style="font-size:.68rem;font-weight:800;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;">${l.room_type_label}</div>
+        <h3 style="margin:0;line-height:1.2;">${l.title}</h3>
+        <div style="font-size:.78rem;color:var(--text2)">📍 ${[l.area_name,l.town_name,l.county_name].filter(Boolean).join(', ')}</div>
+      </div>
+    </div>
+    <div class="modal-imgs">${imgsHtml}</div>
+    <div class="detail-chips">
+      ${(l.amenities||[]).map(a=>`<span class="dchip">✓ ${a}</span>`).join('')}
+      <span class="dchip" style="background:${l.status==='vacant'?'rgba(0,229,160,.12)':'rgba(255,68,102,.1)'};color:${l.status==='vacant'?'var(--accent)':'var(--red)'}">● ${l.status==='vacant'?'VACANT':'OCCUPIED'}</span>
+    </div>
+    <div class="price-box">
+      <div class="price-big">KSh ${Number(l.rent_price).toLocaleString()}</div>
+      <div class="price-sub">per month${l.deposit?' · Deposit: '+l.deposit:''}</div>
+    </div>
+    ${l.description?`<p style="font-size:.84rem;color:var(--text2);line-height:1.7;margin-bottom:.5rem;">${l.description}</p>`:''}
+    ${l.exact_location?`<p style="font-size:.8rem;color:var(--text3)">📌 ${l.exact_location}</p>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0;font-size:.78rem;">
+      <div style="background:var(--surface2);border-radius:8px;padding:.6rem .8rem;"><span style="color:var(--text3)">💧 Water:</span> ${l.water_label}</div>
+      <div style="background:var(--surface2);border-radius:8px;padding:.6rem .8rem;"><span style="color:var(--text3)">⚡ Electricity:</span> ${l.elec_label}</div>
+    </div>
+    <div class="contact-box">
+      <h4>Owner Contact</h4>
+      <div class="c-row">👤 <strong>${l.owner_first} ${l.owner_last}</strong>${l.owner_verified?'<span style="color:var(--accent);font-size:.7rem;margin-left:.3rem;">✓ Verified</span>':''}</div>
+      <div class="c-row">📱 <a href="tel:${phone}">${phone}</a></div>
+      <div class="c-row">💬 <a href="https://wa.me/${wa}" target="_blank" class="wa-link">WhatsApp Chat →</a></div>
+    </div>
+    <div class="modal-actions">
+      <button class="ma-call" onclick="window.location='tel:${phone}'">📞 Call Now</button>
+      <button class="ma-wa" onclick="window.open('https://wa.me/${wa}','_blank')">💬 WhatsApp</button>
+      <button class="ma-apply" onclick="closeModal('roomMdl');openApplyModal(${l.id},'${esc(l.title)}',${l.rent_price},'${esc(l.room_type_label)}')">📝 Apply Now</button>
+      <button class="ma-save" onclick="openContact(${l.id})">✉️ Send Message</button>
+    </div>`;
+}
+
+// SAVE
+async function toggleSave(lid, btn) {
+  if(!S.user){openModal('loginMdl');toast('⚠️ Please login to save listings.');return;}
+  const r=await apiPost('/api/listings.php?action=save',{listing_id:lid});
+  if(!r.success){toast('❌ '+r.message,'err');return;}
+  btn.textContent=r.data.saved?'❤️':'🤍';
+  toast(r.data.saved?'❤️ Listing saved!':'💔 Removed from saved.');
+}
+
+// CONTACT
+function openContact(lid) {
+  closeModal('roomMdl');
+  document.getElementById('contact-lid').value=lid;
+  document.getElementById('contactAlert').innerHTML='';
+  if(S.user){document.getElementById('c-name').value=S.user.first_name+' '+S.user.last_name;document.getElementById('c-phone').value=S.user.phone||'';document.getElementById('c-email').value=S.user.email||'';}
+  openModal('contactMdl');
+}
+async function doContact() {
+  const lid=v('contact-lid'),name=v('c-name'),phone=v('c-phone'),email=v('c-email'),msg=v('c-msg');
+  if(!name||!phone){showAlert('contactAlert','Name and phone are required.','err');return;}
+  btnLoad('contactBtn',true);
+  const r=await apiPost('/api/listings.php?action=contact&id='+lid,{name,phone,email,message:msg});
+  btnLoad('contactBtn',false);
+  if(!r.success){showAlert('contactAlert',r.message,'err');return;}
+  closeModal('contactMdl');
+  toast('✅ Message sent! The owner will contact you soon.');
+}
+
+// APPLY
+function openApplyModal(lid,title,price,typeLabel) {
+  document.getElementById('apply-lid').value=lid;
+  document.getElementById('applyAlert').innerHTML='';
+  document.getElementById('applyListingPreview').innerHTML=`
+    <div style="background:rgba(0,229,160,.06);border:1px solid rgba(0,229,160,.2);border-radius:12px;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+      <div><div style="font-weight:700;">${title}</div><div style="font-size:.78rem;color:var(--text2);">${typeLabel}</div></div>
+      <div style="font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:700;color:var(--gold);">KSh ${Number(price).toLocaleString()}/mo</div>
+    </div>`;
+  if(S.user){document.getElementById('ap-name').value=S.user.first_name+' '+S.user.last_name;document.getElementById('ap-phone').value=S.user.phone||'';document.getElementById('ap-email').value=S.user.email||'';}
+  openModal('applyMdl');
+}
+async function doApply() {
+  const lid=v('apply-lid'),name=v('ap-name'),phone=v('ap-phone'),email=v('ap-email'),msg=v('ap-msg'),movein=v('ap-movein'),occ=v('ap-occ');
+  if(!name||!phone){showAlert('applyAlert','Name and phone are required.','err');return;}
+  btnLoad('applyBtn',true);
+  const r=await apiPost('/api/listings.php?action=apply',{listing_id:parseInt(lid),name,phone,email,message:msg,move_in_date:movein,occupants:parseInt(occ)||1});
+  btnLoad('applyBtn',false);
+  if(!r.success){showAlert('applyAlert',r.message,'err');return;}
+  closeModal('applyMdl');
+  toast('🎉 Application submitted! Ref #'+r.data.application_id);
+}
+
+// MY APPLICATIONS
+async function loadMyApplications() {
+  const ac=document.getElementById('applyContent');
+  if(!S.user){ac.innerHTML=`<div class="empty"><div class="empty-icon">🔐</div><h3>Please login</h3><p>Login to view your applications.</p><button class="submit-btn" style="max-width:180px;margin-top:1rem;" onclick="openModal('loginMdl')">Login</button></div>`;return;}
+  ac.innerHTML=`<div class="loader-wrap"><div class="full-spinner"></div></div>`;
+  const r=await api('/api/listings.php?action=my_applications');
+  if(!r.success){ac.innerHTML=errMsg(r.message);return;}
+  const apps=r.data;
+  if(!apps.length){ac.innerHTML=`<div class="empty"><div class="empty-icon">📝</div><h3>No applications yet</h3><p>Browse listings and click "Apply Now" to submit an application.</p><button class="submit-btn" style="max-width:180px;margin-top:1rem;" onclick="showPage('find');setTab(1)">🔍 Browse Listings</button></div>`;return;}
+  ac.innerHTML=`<p style="color:var(--text2);margin-bottom:1.5rem;font-size:.88rem;">You have submitted <strong>${apps.length}</strong> application${apps.length!==1?'s':''}.</p>`+
+    apps.map(a=>{
+      const sc={pending:'app-pending',approved:'app-approved',rejected:'app-rejected',withdrawn:'app-withdrawn'}[a.status]||'app-pending';
+      return `<div class="app-row">
+        <div>
+          <div style="font-weight:700;font-size:.9rem;">${a.listing_title}</div>
+          <div style="font-size:.75rem;color:var(--text2);">${a.room_type_label} · ${a.county_name}${a.town_name?' · '+a.town_name:''} · KSh ${Number(a.rent_price).toLocaleString()}/mo</div>
+          <div style="font-size:.72rem;color:var(--text3);margin-top:.2rem;">Applied: ${new Date(a.created_at).toLocaleDateString('en-KE')}${a.move_in_date?' · Move-in: '+a.move_in_date:''}</div>
+        </div>
+        <div style="text-align:right;">
+          <div><span class="app-status ${sc}">${a.status.toUpperCase()}</span></div>
+          <div style="font-size:.72rem;color:var(--text3);margin-top:.4rem;">Listing: <span style="color:${a.listing_status==='vacant'?'var(--accent)':'var(--red)'}">${a.listing_status}</span></div>
+          ${a.status==='pending'?`<button class="sm-btn danger" style="margin-top:.4rem;font-size:.7rem;" onclick="withdrawApplication(${a.id},this)">Withdraw</button>`:''}
+        </div>
+      </div>`;
+    }).join('');
+}
+
+async function withdrawApplication(id, btn) {
+  if(!confirm('Withdraw this application?')) return;
+  btn.disabled=true;
+  const r=await apiPost('/api/listings.php?action=update_application',{application_id:id,status:'withdrawn'});
+  if(!r.success){toast('❌ '+r.message,'err');btn.disabled=false;return;}
+  toast('✅ Application withdrawn.');
+  loadMyApplications();
+}
+
+// FILTERS
+function setRoomFilter(f){S.roomFilter=f;S.roomPage=1;renderFind();}
+function changePage(p){S.roomPage=p;renderFind();window.scrollTo(0,62);}
+function backToCounties(){S.findStep='counties';S.county=null;S.location=null;renderFind();}
+function backToLocations(){S.findStep='locations';S.location=null;renderFind();}
+
+// ============================================================
+// OWNER PAGE
+// ============================================================
+function gotoOwner() {
+  if(!S.user){openModal('loginMdl');toast('⚠️ Please login to access the Owner Portal.');return;}
+  if(S.user.role==='seeker'){toast('⚠️ Owner account required. Register as a Landlord.');openModal('regMdl');return;}
+  showPage('owner');setTab(2);renderOwner();
+}
+
+function oTab(el,tab) {
+  document.querySelectorAll('.o-tab').forEach(t=>t.classList.remove('act'));
+  el.classList.add('act'); S.ownerTab=tab; renderOwner();
+}
+
+async function renderOwner() {
+  const oc=document.getElementById('ownerContent');
+  if(!S.user){oc.innerHTML=`<div class="empty"><div class="empty-icon">🔐</div><h3>Please login</h3><button class="submit-btn" style="max-width:180px;margin-top:1rem;" onclick="openModal('loginMdl')">Login</button></div>`;return;}
+  if(S.ownerTab==='add')          await renderAddForm(oc);
+  else if(S.ownerTab==='my')      await renderMyListings(oc);
+  else if(S.ownerTab==='contacts') await renderContacts(oc);
+  else if(S.ownerTab==='applications') await renderOwnerApplications(oc);
+  else                             renderProfileForm(oc);
+}
+
+async function renderAddForm(oc) {
+  if(!S.counties.length){const r=await api('/api/locations.php?action=counties');if(r.success)S.counties=r.data;}
+  if(!S.amenities.length){const r=await api('/api/listings.php?action=amenities');if(r.success)S.amenities=r.data;}
+  oc.innerHTML=`<div class="form-card">
+    <h3>➕ Add New Property Listing</h3>
+    <p>Fill in the details. Your listing goes live instantly and can be found by thousands of house seekers.</p>
+    <div id="addAlert"></div>
+    <div class="form-row">
+      <div class="fg"><label>Property Title</label><input type="text" id="a-title" placeholder="e.g. Spacious Bedsitter Near UoN"></div>
+      <div class="fg"><label>Room Type</label>
+        <select id="a-type">
+          <option value="single_room">🛏 Single Room</option>
+          <option value="bedsitter">🏢 Bedsitter</option>
+          <option value="self_contained">🏠 Self-Contained</option>
+          <option value="1_bedroom">🏡 1 Bedroom</option>
+          <option value="2_bedroom">🏘 2 Bedrooms</option>
+          <option value="3_bedroom">🏗 3 Bedrooms</option>
+          <option value="studio">🏙 Studio Apartment</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Monthly Rent (KSh)</label><input type="number" id="a-rent" placeholder="e.g. 8000" min="500"></div>
+      <div class="fg"><label>Deposit Terms</label><input type="text" id="a-deposit" placeholder="e.g. 1 month rent"></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>County</label>
+        <select id="a-county" onchange="loadOwnerTownsInst()">
+          <option value="">-- Select County --</option>
+          ${S.counties.map(c=>`<option value="${c.id}">${c.emoji||''} ${c.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fg"><label>Town / Area</label><select id="a-town"><option value="">-- Select county first --</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Near Institution (optional)</label><select id="a-inst"><option value="">-- None --</option></select></div>
+      <div class="fg"><label>Residential Area (optional)</label><select id="a-area"><option value="">-- Select institution --</option></select></div>
+    </div>
+    <div class="fg"><label>Exact Location / Landmark</label><input type="text" id="a-exact" placeholder="e.g. Stage 4, behind Total Petrol Station"></div>
+    <div class="form-row3">
+      <div class="fg"><label>Status</label>
+        <select id="a-status"><option value="vacant">✅ Vacant — Available</option><option value="occupied">🔴 Occupied</option></select>
+      </div>
+      <div class="fg"><label>Water Supply</label>
+        <select id="a-water"><option value="included">💧 Included</option><option value="pay_per_unit">💧 Pay Per Unit</option><option value="borehole">💧 Borehole</option><option value="tank">💧 Water Tank</option><option value="none">❌ Not Available</option></select>
+      </div>
+      <div class="fg"><label>Electricity</label>
+        <select id="a-elec"><option value="token">⚡ Token/Prepaid</option><option value="included">⚡ Included</option><option value="shared">⚡ Shared Meter</option></select>
+      </div>
+    </div>
+    <div class="fg">
+      <label>Amenities & Features (select all that apply)</label>
+      <div class="amenity-grid">
+        ${S.amenities.map(a=>`<label class="am-label"><input type="checkbox" class="am-check" value="${esc(a.name)}"> ${a.name}</label>`).join('')}
+      </div>
+    </div>
+    <div class="fg"><label>Additional Description</label><textarea id="a-desc" placeholder="Describe the property — size, surroundings, house rules, any extra details..."></textarea></div>
+    <div class="fg">
+      <label>Room Photos (max 5, each up to 5MB)</label>
+      <div class="img-zone" onclick="document.getElementById('a-imgs').click()">
+        <div style="font-size:2rem;">📷</div>
+        <div style="font-size:.82rem;color:var(--text2);margin-top:.4rem;">Click to upload images (JPG, PNG, WebP)</div>
+        <input type="file" id="a-imgs" accept="image/*" multiple onchange="previewImgs(this)">
+        <div class="img-previews" id="img-preview-list"></div>
+      </div>
+    </div>
+    <button class="submit-btn" id="addBtn" onclick="doAddListing()">🚀 Post Listing — Goes Live Instantly</button>
+  </div>`;
+}
+
+async function loadOwnerTownsInst() {
+  const cid=v('a-county'); if(!cid)return;
+  const r=await api('/api/locations.php?action=county&id='+cid);
+  if(!r.success)return; const d=r.data;
+  document.getElementById('a-town').innerHTML=`<option value="">-- Select Town --</option>${(d.towns||[]).map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}`;
+  const instSel=document.getElementById('a-inst');
+  instSel.innerHTML=`<option value="">-- None --</option>${(d.institutions||[]).map(i=>`<option value="${i.id}" data-areas='${JSON.stringify((i.areas||[]).map(a=>({id:a.id,name:a.name})))}'>${i.name}</option>`).join('')}`;
+  instSel.onchange=function(){
+    const opt=instSel.options[instSel.selectedIndex];
+    const areas=opt.dataset.areas?JSON.parse(opt.dataset.areas):[];
+    document.getElementById('a-area').innerHTML=`<option value="">-- Select Area --</option>${areas.map(a=>`<option value="${a.id}">${a.name}</option>`).join('')}`;
+  };
+}
+
+function previewImgs(input) {
+  const list=document.getElementById('img-preview-list'); list.innerHTML='';
+  Array.from(input.files).slice(0,5).forEach(f=>{
+    const url=URL.createObjectURL(f);
+    const img=document.createElement('img'); img.src=url; img.className='img-preview';
+    list.appendChild(img);
+  });
+}
+
+async function doAddListing() {
+  const title=v('a-title'),county=v('a-county'),rent=v('a-rent');
+  if(!title){showAlert('addAlert','Title is required.','err');return;}
+  if(!county){showAlert('addAlert','Please select a county.','err');return;}
+  if(!rent||parseInt(rent)<500){showAlert('addAlert','Please enter a valid rent price (min KSh 500).','err');return;}
+  const amenities=Array.from(document.querySelectorAll('.am-check:checked')).map(i=>i.value);
+  btnLoad('addBtn',true);
+  const body={title,county_id:parseInt(county),town_id:parseInt(v('a-town'))||null,institution_id:parseInt(v('a-inst'))||null,area_id:parseInt(v('a-area'))||null,room_type:v('a-type'),rent_price:parseFloat(rent),deposit:v('a-deposit'),exact_location:v('a-exact'),status:v('a-status'),water_supply:v('a-water'),electricity:v('a-elec'),description:v('a-desc'),amenities};
+  const r=await apiPost('/api/listings.php?action=create',body);
+  if(!r.success){showAlert('addAlert',r.message,'err');btnLoad('addBtn',false);return;}
+  const lid=r.data.listing_id;
+  const files=document.getElementById('a-imgs').files;
+  if(files.length&&lid) {
+    for(const f of Array.from(files).slice(0,5)) {
+      const fd=new FormData(); fd.append('image',f);
+      await fetch(`${API}/api/listings.php?action=upload&listing_id=${lid}`,{method:'POST',headers:{'Authorization':'Bearer '+S.token},body:fd});
+    }
+  }
+  btnLoad('addBtn',false);
+  toast('🎉 Listing posted! It is now live.');
+  oTab(document.querySelectorAll('.o-tab')[1],'my');
+}
+
+async function renderMyListings(oc) {
+  oc.innerHTML=`<div class="loader-wrap"><div class="full-spinner"></div></div>`;
+  const r=await api('/api/listings.php?action=my');
+  if(!r.success){oc.innerHTML=errMsg(r.message);return;}
+  const {listings,stats}=r.data;
+  let html=`<div class="stat-cards">
+    <div class="stat-card"><div class="stat-card-n">${stats.total||0}</div><div class="stat-card-l">Total Listings</div></div>
+    <div class="stat-card" style="border-color:rgba(0,229,160,.2)"><div class="stat-card-n" style="color:var(--accent)">${stats.vacant||0}</div><div class="stat-card-l">Vacant</div></div>
+    <div class="stat-card" style="border-color:rgba(255,68,102,.2)"><div class="stat-card-n" style="color:var(--red)">${stats.occupied||0}</div><div class="stat-card-l">Occupied</div></div>
+    <div class="stat-card" style="border-color:rgba(245,200,66,.2)"><div class="stat-card-n" style="color:var(--gold)">${stats.total_views||0}</div><div class="stat-card-l">Total Views</div></div>
+  </div>`;
+  if(!listings.length){html+=`<div class="empty"><div class="empty-icon">📋</div><h3>No listings yet</h3><p>Add your first property to start getting inquiries.</p><button class="submit-btn" style="max-width:200px;margin-top:1rem;" onclick="oTab(document.querySelectorAll('.o-tab')[0],'add');renderOwner()">➕ Add First Listing</button></div>`;}
+  else {
+    listings.forEach((l,idx)=>{
+      html+=`<div class="my-listing">
+        <div class="ml-top">
+          <div>
+            <div class="ml-title">${l.title}</div>
+            <div class="ml-sub">${l.room_type_label} · ${[l.area_name,l.town_name,l.county_name].filter(Boolean).join(', ')} · 👁 ${l.views} views
+              ${l.unread_contacts>0?`<span class="notif-badge">${l.unread_contacts} new msg${l.unread_contacts>1?'s':''}</span>`:''}
+              ${l.application_count>0?`<span class="notif-badge" style="background:var(--accent2)">${l.application_count} app${l.application_count>1?'s':''}</span>`:''}
+            </div>
+          </div>
+          <div class="ml-right">
+            <div class="ml-price">KSh ${Number(l.rent_price).toLocaleString()}/mo</div>
+            <span class="ml-s ${l.status==='vacant'?'ml-v':'ml-o'}">● ${l.status.toUpperCase()}</span>
+          </div>
+        </div>
+        <div class="ml-actions">
+          <button class="sm-btn" onclick="openRoomDetail(${l.id})">👁 Preview</button>
+          <button class="sm-btn success" onclick="promptPrice(${l.id},${l.rent_price})">✏️ Update Price</button>
+          <button class="sm-btn" onclick="toggleStatus(${l.id},'${l.status==='vacant'?'occupied':'vacant'}',${idx})">${l.status==='vacant'?'🔴 Mark Occupied':'✅ Mark Vacant'}</button>
+          <button class="sm-btn" onclick="viewListingContacts(${l.id})">📞 Messages</button>
+          <button class="sm-btn" onclick="viewListingApps(${l.id})">📨 Applications</button>
+          <button class="sm-btn danger" onclick="deleteListing(${l.id},${idx})">🗑 Delete</button>
+        </div>
+      </div>`;
+    });
+  }
+  oc.innerHTML=html;
+}
+
+function promptPrice(lid,current){document.getElementById('ep-lid').value=lid;document.getElementById('ep-price').value=current;openModal('priceMdl');}
+async function doUpdatePrice(){
+  const lid=parseInt(document.getElementById('ep-lid').value),price=parseFloat(document.getElementById('ep-price').value);
+  if(!lid||!price||price<500){toast('⚠️ Enter a valid price.','err');return;}
+  const r=await apiPost('/api/listings.php?action=update_price',{listing_id:lid,rent_price:price});
+  if(!r.success){toast('❌ '+r.message,'err');return;}
+  closeModal('priceMdl');toast('✅ Rent updated to KSh '+price.toLocaleString()+'/mo');
+  renderMyListings(document.getElementById('ownerContent'));
+}
+async function toggleStatus(lid,ns,idx){
+  const r=await apiPost('/api/listings.php?action=update_status',{listing_id:lid,status:ns});
+  if(!r.success){toast('❌ '+r.message,'err');return;}
+  toast('✅ Listing marked as '+ns.toUpperCase());
+  renderMyListings(document.getElementById('ownerContent'));
+}
+async function deleteListing(lid,idx){
+  if(!confirm('Delete this listing permanently?'))return;
+  const r=await apiPost('/api/listings.php?action=delete',{listing_id:lid});
+  if(!r.success){toast('❌ '+r.message,'err');return;}
+  toast('🗑 Listing deleted.');renderMyListings(document.getElementById('ownerContent'));
+}
+
+async function viewListingContacts(lid) {
+  oTab(document.querySelectorAll('.o-tab')[2],'contacts');
+  S._filterContactsLid=lid;
+  await renderOwner();
+}
+async function viewListingApps(lid) {
+  oTab(document.querySelectorAll('.o-tab')[3],'applications');
+  S._filterAppsLid=lid;
+  await renderOwner();
+}
+
+async function renderContacts(oc) {
+  oc.innerHTML=`<div class="loader-wrap"><div class="full-spinner"></div></div>`;
+  const lid=S._filterContactsLid?`&listing_id=${S._filterContactsLid}`:'';
+  const r=await api('/api/listings.php?action=contacts'+lid);
+  S._filterContactsLid=null;
+  if(!r.success){oc.innerHTML=errMsg(r.message);return;}
+  const rows=r.data;
+  if(!rows.length){oc.innerHTML=`<div class="empty"><div class="empty-icon">📞</div><h3>No contact requests yet</h3><p>When seekers send you messages they'll appear here.</p></div>`;return;}
+  oc.innerHTML=`<h3 style="font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;">📞 Contact Requests (${rows.length})</h3>`+
+    rows.map(c=>`<div class="my-listing">
+      <div style="font-weight:700;font-size:.9rem;margin-bottom:.2rem;">${c.seeker_name} <span style="color:var(--text3);font-weight:400;font-size:.75rem;">re: ${c.listing_title}</span></div>
+      <div style="font-size:.8rem;color:var(--text2);margin-bottom:.5rem;">📱 <a href="tel:${c.seeker_phone}" style="color:var(--accent);font-weight:700;">${c.seeker_phone}</a> ${c.seeker_email?'· 📧 '+c.seeker_email:''}</div>
+      ${c.message?`<div style="font-size:.82rem;color:var(--text2);background:var(--surface3);border-radius:8px;padding:.6rem .8rem;">"${c.message}"</div>`:''}
+      <div style="font-size:.7rem;color:var(--text3);margin-top:.4rem;">📅 ${new Date(c.contacted_at).toLocaleString('en-KE')}</div>
+      <div style="margin-top:.5rem;display:flex;gap:.4rem;">
+        <a href="tel:${c.seeker_phone}" class="sm-btn success" style="text-decoration:none;">📞 Call</a>
+        <a href="https://wa.me/${c.seeker_phone.replace(/\s/g,'').replace(/^0/,'254')}" target="_blank" class="sm-btn" style="text-decoration:none;color:#25d366;border-color:#25d366;">💬 WhatsApp</a>
+      </div>
+    </div>`).join('');
+}
+
+async function renderOwnerApplications(oc) {
+  oc.innerHTML=`<div class="loader-wrap"><div class="full-spinner"></div></div>`;
+  const lid=S._filterAppsLid?`&listing_id=${S._filterAppsLid}`:'';
+  const r=await api('/api/listings.php?action=listing_applications'+lid);
+  S._filterAppsLid=null;
+  if(!r.success){oc.innerHTML=errMsg(r.message);return;}
+  const rows=r.data;
+  if(!rows.length){oc.innerHTML=`<div class="empty"><div class="empty-icon">📨</div><h3>No applications yet</h3><p>Applications from seekers will appear here.</p></div>`;return;}
+  oc.innerHTML=`<h3 style="font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;">📨 Applications (${rows.length})</h3>`+
+    rows.map(a=>{
+      const sc={pending:'app-pending',approved:'app-approved',rejected:'app-rejected',withdrawn:'app-withdrawn'}[a.status]||'';
+      return `<div class="my-listing">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;">
+          <div>
+            <div style="font-weight:700;font-size:.9rem;">${a.applicant_name} <span class="app-status ${sc}">${a.status.toUpperCase()}</span></div>
+            <div style="font-size:.78rem;color:var(--text2);margin-top:.2rem;">For: <em>${a.listing_title}</em></div>
+            <div style="font-size:.78rem;color:var(--text2);">📱 <a href="tel:${a.applicant_phone}" style="color:var(--accent);">${a.applicant_phone}</a>${a.applicant_email?' · 📧 '+a.applicant_email:''}</div>
+            ${a.move_in_date?`<div style="font-size:.75rem;color:var(--text3);">📅 Move-in: ${a.move_in_date} · 👥 ${a.occupants} occupant${a.occupants>1?'s':''}</div>`:''}
+            ${a.message?`<div style="font-size:.82rem;color:var(--text2);background:var(--surface3);border-radius:8px;padding:.6rem .8rem;margin-top:.4rem;">"${a.message}"</div>`:''}
+          </div>
+          <div style="font-size:.7rem;color:var(--text3);">📅 ${new Date(a.created_at).toLocaleDateString('en-KE')}</div>
+        </div>
+        <div style="margin-top:.7rem;display:flex;gap:.4rem;flex-wrap:wrap;">
+          <button class="sm-btn success" onclick="updateAppStatus(${a.id},'approved',this)">✅ Approve</button>
+          <button class="sm-btn danger" onclick="updateAppStatus(${a.id},'rejected',this)">❌ Reject</button>
+          <a href="tel:${a.applicant_phone}" class="sm-btn" style="text-decoration:none;">📞 Call</a>
+          <a href="https://wa.me/${a.applicant_phone.replace(/\s/g,'').replace(/^0/,'254')}" target="_blank" class="sm-btn" style="text-decoration:none;color:#25d366;border-color:#25d366;">💬 WhatsApp</a>
+        </div>
+      </div>`;
+    }).join('');
+}
+
+async function updateAppStatus(id,status,btn) {
+  btn.disabled=true;
+  const r=await apiPost('/api/listings.php?action=update_application',{application_id:id,status});
+  if(!r.success){toast('❌ '+r.message,'err');btn.disabled=false;return;}
+  toast('✅ Application '+status+'!');
+  renderOwnerApplications(document.getElementById('ownerContent'));
+}
+
+async function renderProfileForm(oc) {
+  if(!S.counties.length){const r=await api('/api/locations.php?action=counties');if(r.success)S.counties=r.data;}
+  const u=S.user;
+  oc.innerHTML=`<div class="form-card">
+    <h3>👤 My Profile</h3>
+    <p>Manage your account information and password.</p>
+    <div id="profAlert"></div>
+    <div class="form-row">
+      <div class="fg"><label>First Name</label><input type="text" id="p-fn" value="${esc(u.first_name||'')}"></div>
+      <div class="fg"><label>Last Name</label><input type="text" id="p-ln" value="${esc(u.last_name||'')}"></div>
+    </div>
+    <div class="fg"><label>Email Address</label><input type="email" value="${esc(u.email||'')}" disabled style="opacity:.6;cursor:not-allowed"></div>
+    <div class="fg"><label>Phone / WhatsApp</label><input type="tel" id="p-phone" value="${esc(u.phone||'')}"></div>
+    <div class="fg"><label>My County</label>
+      <select id="p-county">
+        <option value="">-- Select County --</option>
+        ${S.counties.map(c=>`<option value="${c.id}" ${c.id==u.county_id?'selected':''}>${c.emoji||''} ${c.name}</option>`).join('')}
+      </select>
+    </div>
+    <div class="fg"><label>National ID / Business Name</label><input type="text" id="p-nid" placeholder="For verified badge on listings"></div>
+    <button class="submit-btn" id="profBtn" onclick="doUpdateProfile()">💾 Save Profile</button>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+      <h3 style="margin-bottom:.5rem;">🔒 Change Password</h3>
+      <div id="pwAlert"></div>
+      <div class="fg"><label>Current Password</label><input type="password" id="pw-old"></div>
+      <div class="form-row">
+        <div class="fg"><label>New Password</label><input type="password" id="pw-new" placeholder="Min 6 characters"></div>
+        <div class="fg"><label>Confirm New</label><input type="password" id="pw-conf"></div>
+      </div>
+      <button class="submit-btn" id="pwBtn" onclick="doChangePass()">🔑 Change Password</button>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;">
+      <button onclick="doLogout()" style="background:rgba(255,68,102,.1);border:1px solid rgba(255,68,102,.3);color:var(--red);padding:10px 24px;border-radius:10px;font-weight:700;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;font-size:.88rem;">🚪 Logout</button>
+    </div>
+  </div>`;
+}
+
+async function doUpdateProfile() {
+  btnLoad('profBtn',true);
+  const r=await apiPost('/auth/auth.php?action=update_profile',{first_name:v('p-fn'),last_name:v('p-ln'),phone:v('p-phone'),county_id:v('p-county')||null,national_id:v('p-nid')});
+  btnLoad('profBtn',false);
+  if(!r.success){showAlert('profAlert',r.message,'err');return;}
+  S.user.first_name=v('p-fn');S.user.last_name=v('p-ln');
+  localStorage.setItem('nf_user',JSON.stringify(S.user));
+  renderNavAuth();showAlert('profAlert','Profile updated!','ok');toast('✅ Profile saved!');
+}
+
+async function doChangePass() {
+  const old=v('pw-old'),nw=v('pw-new'),conf=v('pw-conf');
+  if(!old||!nw){showAlert('pwAlert','Fill all password fields.','err');return;}
+  if(nw!==conf){showAlert('pwAlert','New passwords do not match.','err');return;}
+  if(nw.length<6){showAlert('pwAlert','New password must be 6+ characters.','err');return;}
+  btnLoad('pwBtn',true);
+  const r=await apiPost('/auth/auth.php?action=change_password',{old_password:old,new_password:nw});
+  btnLoad('pwBtn',false);
+  if(!r.success){showAlert('pwAlert',r.message,'err');return;}
+  showAlert('pwAlert','Password changed!','ok');
+  document.getElementById('pw-old').value='';document.getElementById('pw-new').value='';document.getElementById('pw-conf').value='';
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function showPage(p) {
+  S.page=p;
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if(p==='find'&&S.findStep==='counties') renderFind();
+  if(p==='owner') renderOwner();
+  if(p==='apply-page') loadMyApplications();
+  window.scrollTo(0,0);
+}
+function setTab(i){document.querySelectorAll('.nav-tab').forEach((t,j)=>t.classList.toggle('active',j===i));}
+function setMob(i){document.querySelectorAll('.mn-item').forEach((t,j)=>t.classList.toggle('act',j===i));}
+function toggleTheme(){const d=document.documentElement,isDark=d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',isDark?'light':'dark');document.getElementById('themeBtn').textContent=isDark?'🌙 Dark':'☀️ Light';}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+let toastTimer;
+function toast(msg,type=''){const el=document.getElementById('toastEl');el.className='toast'+(type==='err'?' err':'');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3800);}
+function showAlert(id,msg,type){const el=document.getElementById(id);if(el)el.innerHTML=`<div class="alert alert-${type==='err'?'err':'ok'}">${msg}</div>`;}
+function btnLoad(id,loading){const el=document.getElementById(id);if(!el)return;el.disabled=loading;if(loading){el.dataset.orig=el.innerHTML;el.innerHTML='<span class="spinner"></span> Please wait...';}else el.innerHTML=el.dataset.orig||el.innerHTML;}
+function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function esc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+function errMsg(m){return `<div class="empty"><div class="empty-icon">⚠️</div><h3>Error</h3><p>${m}</p></div>`;}
+const roomColors={single_room:'linear-gradient(135deg,#0a2040,#1a4080)',bedsitter:'linear-gradient(135deg,#0a3020,#1a7040)',self_contained:'linear-gradient(135deg,#3a1008,#802010)','1_bedroom':'linear-gradient(135deg,#1a0840,#4020a0)','2_bedroom':'linear-gradient(135deg,#202a10,#406020)','3_bedroom':'linear-gradient(135deg,#100a30,#301060)',studio:'linear-gradient(135deg,#301808,#605030)'};
+const roomEmojis={single_room:'🛏',bedsitter:'🏢',self_contained:'🏠','1_bedroom':'🏡','2_bedroom':'🏘','3_bedroom':'🏗',studio:'🏙'};
+function roomBg(t){return roomColors[t]||'linear-gradient(135deg,#141824,#1c2232)';}
+function roomEmoji(t){return roomEmojis[t]||'🏠';}
+
+// ============================================================
+// INIT
+// ============================================================
+loadSession();
+loadHome();
+renderFind();
+</script>
+</body>
+</html>
